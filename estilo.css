@@ -1,0 +1,284 @@
+/* ===============================
+   CONFIGURAÇÕES GERAIS / BODY
+   =============================== */
+/* Configura a estrutura base da página */
+body {
+    background-color: #323437; /* Cor de fundo */
+    color: #d1d0c5; /* Cor padrão do texto */
+    font-family: 'Roboto Mono', monospace; /* Fonte monoespaçada */
+    height: 100vh; /* Ocupa altura total da tela */
+    overflow: hidden; /* Impede a rolagem na página inteira */
+    margin: 0; /* Remove as margens padrão do navegador */
+    display: flex; /* Habilita o Flexbox para alinhar itens */
+    flex-direction: column; /* Organiza os elementos um abaixo do outro */
+}
+
+/* Estiliza os títulos de H1 a H5 */
+h1, h2, h3, h4, h5 {
+    color: #e2b714; /* Cor da fonte */
+    font-weight: 700; /* Fonte em negrito */
+}
+
+/* Remove o sublinhado padrão dos links */
+a {
+    text-decoration: none;
+}
+
+/* Força a cor amarela em textos específicos */
+.text-yellow {
+    color: #e2b714 !important;
+}
+
+/* ===============================
+   FORMULÁRIOS, BOTÕES E CARDS
+   =============================== */
+/* Estiliza os campos de entrada de texto */
+.form-control {
+    background-color: #2c2e31; /* Cor de fundo escuro */
+    border: 2px solid #646669; /* Borda cinza */
+    color: #d1d0c5; /* Texto claro */
+}
+
+/* Define o visual do input quando clicado/selecionado */
+.form-control:focus {
+    background-color: #2c2e31;
+    border-color: #e2b714; /* Muda a borda para amarelo */
+    color: #d1d0c5;
+    box-shadow: none; /* Remove o brilho padrão do Bootstrap */
+}
+
+/* Define a cor do texto de exemplo (placeholder) */
+.form-control::placeholder {
+    color: #888;
+}
+
+/* Estiliza o botão principal amarelo */
+.btn-yellow {
+    background-color: #e2b714;
+    color: #323437;
+    font-weight: bold;
+    border: none;
+}
+
+/* Muda a cor do botão quando passa o mouse */
+.btn-yellow:hover {
+    background-color: #c9a212;
+    color: #000;
+}
+
+/* Cria o estilo das caixas escuras (Login e Registro) */
+.card-dark {
+    background-color: #232426 !important; /* Cor de fundo */
+    border: 2px solid #e2b714; /* Borda amarela */
+    color: #d1d0c5;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5); /* Adiciona sombra para destacar */
+}
+
+/* ===============================
+   ÁREA DO JOGO (TYPING GAME)
+   =============================== */
+/* Centraliza e limita a largura da área do jogo */
+#game-container {
+    max-width: 900px;
+    margin: 0 auto; /* Centraliza horizontalmente */
+    margin-top: 50px;
+}
+
+/* Configura a caixa onde as palavras aparecem */
+#words-display {
+    position: relative;
+    background-color: transparent;
+    min-height: 150px;
+    max-height: 160px;
+    font-size: 1.5rem; /* Aumenta o tamanho da fonte */
+    color: #646669; /* Cor das palavras não digitadas (cinza) */
+    line-height: 2.5rem; /* Espaçamento entre as linhas */
+    overflow: hidden; /* Esconde o texto que ultrapassa a caixa */
+    user-select: none; /* Impede o usuário de selecionar o texto */
+}
+
+/* Define o espaçamento das palavras individuais */
+.word {
+    margin: 5px;
+    font-size: 1.5rem;
+    display: inline-block;
+}
+
+/* Ajusta o posicionamento de cada letra */
+.letter {
+    position: relative;
+}
+
+/* Define a cor da letra quando o usuário acerta */
+.correct {
+    color: #d1d0c5;
+}
+
+/* Define a cor e estilo quando o usuário erra */
+.incorrect {
+    color: #ca4754;
+    text-decoration: underline;
+}
+
+/* Adiciona uma barra amarela na palavra atual */
+.active {
+    border-left: 2px solid #e2b714;
+}
+
+/* Estiliza a tela de Fim de Jogo (Game Over) */
+#end-screen {
+    background-color: #3d3d3d;
+}
+
+/* Ajusta especificamente o card dentro da tela de Fim de Jogo */
+#end-screen .card {
+    background-color: #232426 !important;
+    border: 2px solid #e2b714;
+    color: #d1d0c5;
+    opacity: 1 !important; /* Garante que não fique transparente */
+}
+
+/* ===============================
+   PAINEL E TABELAS (DASHBOARD)
+   =============================== */
+/* Cria o layout principal do painel de ligas */
+.dashboard-wrapper {
+    flex: 1; /* Ocupa todo o espaço restante da tela */
+    padding: 20px;
+    padding-top: 0;
+    overflow: hidden;
+    display: flex;
+    gap: 20px; /* Espaço entre as colunas */
+}
+
+/* Configura a coluna da esquerda (Sidebar) */
+.col-left {
+    width: 300px; /* Largura fixa */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex-shrink: 0; /* Impede de encolher */
+}
+
+/* Configura a coluna da direita (Conteúdo principal) */
+.col-right {
+    flex: 1; /* Ocupa o resto do espaço disponível */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow: hidden;
+}
+
+/* Estiliza as caixas dentro do painel */
+.panel-box {
+    background-color: #d1d0c5; /* Fundo claro para contraste */
+    color: #323437; /* Texto escuro */
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+/* Cria uma pílula de título no topo das caixas */
+.header-pill {
+    background-color: #323437;
+    color: #e2b714;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+/* Permite a rolagem interna nas listas e tabelas */
+.scroll-content {
+    overflow-y: auto;
+    flex: 1;
+    padding-right: 5px;
+}
+
+/* -- Customização das Barras de Rolagem (Scrollbar) -- */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #2c2e31;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb {
+    background: #e2b714; /* Parte que mexe (amarela) */
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #c9a212;
+}
+
+/* -- Estilo das Tabelas do Painel -- */
+.table-custom {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Cabeçalho fixo da tabela */
+.table-custom th {
+    text-align: left;
+    padding: 8px;
+    border-bottom: 2px solid #323437;
+    color: #000;
+    font-size: 0.9rem;
+    position: sticky; /* Mantém o cabeçalho fixo ao rolar */
+    top: 0;
+    background-color: #d1d0c5; /* Cor de fundo para não ficar transparente */
+    z-index: 10;
+}
+
+/* Linhas da tabela */
+.table-custom td {
+    padding: 8px;
+    border-bottom: 1px solid #b0b0b0;
+    font-weight: 600;
+}
+/* Remove a borda da última linha */
+.table-custom tr:last-child td {
+    border-bottom: none;
+}
+
+/* -- Estilo das Abas (Tabs) -- */
+.nav-tabs {
+    border-bottom: 2px solid #323437;
+    margin-bottom: 10px;
+}
+.nav-tabs .nav-link {
+    color: #323437;
+    font-weight: bold;
+    border: none;
+    opacity: 0.6;
+}
+.nav-tabs .nav-link.active {
+    background-color: transparent;
+    color: #000;
+    border-bottom: 3px solid #e2b714; /* Linha amarela na aba ativa */
+    opacity: 1;
+}
+.nav-tabs .nav-link:hover {
+    border-color: transparent;
+    opacity: 1;
+}
+
+/* -- Efeito de "Blur" para senhas/códigos -- */
+.blur-secret {
+    filter: blur(5px); /* Desfoque inicial */
+    transition: filter 0.3s ease; /* Animação de 0,3s quando o filtro (blur) muda. */
+    user-select: none; /* Impede selecionar o texto */
+    background-color: #91908b;
+    color: #323437;
+    padding: 0 4px;
+    border-radius: 4px;
+}
+/* Remove o desfoque ao passar o mouse */
+.blur-secret:hover {
+    filter: blur(0);
+    user-select: text;
+}
